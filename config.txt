@@ -1,0 +1,7 @@
+AT=OK
+ATE[01]=OK
+ATI=GSM Modem Simulator v1.0
+AT+COPS=+.COPS: 0,0,"MTS Network",7
+AT+CPIN=+.CPIN: READY
+# Пример использования звездочки
+AT+C*E=OK
