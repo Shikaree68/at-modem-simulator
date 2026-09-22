@@ -1,5 +1,8 @@
 #include "serial_server.hpp"
 #include "command_matcher.hpp"
+#include <cerrno>
+#include <cstring>
+#include <ostream>
 #include <string>
 #include <sys/types.h>
 #include <utility>
@@ -18,14 +21,14 @@ SerialServer::~SerialServer() {
 }
 void SerialServer::Start() {
     if (!ConfigurePort()) {
-        std::cerr << "Failed to open/configure device: " << device_ << std::endl;
+        std::cerr << "[ERROR] Failed to open/configure device: " << device_ << std::endl;
         return;
     }
     running_ = true;
     std::string buffer;
     char read_buf[256];
     
-    std::cout << "Modem simulator started on " << device_ << std::endl;
+    std::clog << "[INFO] Modem simulator started on " << device_ << std::endl;
 
     while (running_) {
         auto num_bytes { read(fd_, &read_buf, sizeof(read_buf
@@ -34,6 +37,17 @@ void SerialServer::Start() {
             read_buf[num_bytes] = '\0';
             std::string incoming(read_buf, num_bytes);
             ProcessIncomingData(incoming, buffer);
+        }
+        else if (num_bytes == 0) {
+            std::cerr << "[INFO] Device " << device_ << " was disconnected (EOF)." << std::endl;
+            Stop();
+        }
+        else {
+            if (errno == EINTR) {
+                continue;
+            }
+            std::cerr << "[ERROR] Read error on " << device_ << ": " << strerror(errno) << std::endl;
+            Stop();
         }
     }
 }
