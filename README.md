@@ -1,5 +1,9 @@
 # AT-Modem Simulator Server (C++20)
 
+[![CI](https://github.com/Shikaree68/at-modem-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/Shikaree68/at-modem-simulator/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+
 Эмулятор AT-модема для Linux, который прослушивает TTY-устройство, сопоставляет входящие команды с правилами из конфигурационного файла и отправляет соответствующий ответ.
 
 Проект разработан в рамках тестового задания на позицию **C/C++/Firmware Developer**.
