@@ -25,4 +25,4 @@ jobs:
         run: cmake --build build -j"$(nproc)"
 
       - name: Run tests
-        run: ./build/matcher_tests
+        run: ctest --test-dir build --output-on-failure

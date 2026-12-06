@@ -1,3 +1,4 @@
+#undef NDEBUG  // keep assertions active in Release builds as well
 #include "../src/command_matcher.hpp"
 #include "../src/config_loader.hpp"
 #include <cassert>
