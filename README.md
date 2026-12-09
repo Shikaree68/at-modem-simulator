@@ -49,6 +49,40 @@ ctest --test-dir build --output-on-failure
 
 ---
 
+## 🎬 Демо
+
+`tests/demo.py` создаёт псевдотерминал через модуль `pty`, запускает на нём
+сервер и прогоняет набор AT-команд. Реальный порт и `socat` не нужны:
+
+```bash
+python3 tests/demo.py build/at_modem_server config.txt
+```
+
+```text
+$ ./build/at_modem_server /dev/pts/2 config.txt
+[modem] listening on /dev/pts/2
+
+> AT
+  OK
+> ATI
+  GSM Modem Simulator v1.0
+> AT+CPIN
+  +.CPIN: READY
+> AT+COPS
+  +.COPS: 0,0,"MTS Network",7
+> AT+FOO
+  ERROR
+
+> ATE1
+  OK
+> AT
+  AT
+  OK
+  (echo is back: the modem repeats the command and then replies)
+```
+
+Демо запускается в CI на Linux после сборки.
+
 ## 📡 Локальное тестирование и симуляция TTY
 
 Поскольку для тестирования сервера требуется физический или виртуальный последовательный порт, рекомендуется использовать утилиту `socat` для создания связанных виртуальных терминалов (PTY).

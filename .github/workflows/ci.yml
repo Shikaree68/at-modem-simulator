@@ -26,3 +26,6 @@ jobs:
 
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
+
+      - name: Run demo
+        run: python3 tests/demo.py build/at_modem_server config.txt
